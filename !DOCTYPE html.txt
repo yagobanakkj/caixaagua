@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>C + A</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        overflow: hidden;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(45deg, #ff8fb1, #ffb3d9, #ffd6e8, #ffa3c0);
+        background-size: 400% 400%;
+        animation: fundoAnimado 12s ease infinite;
+        font-family: Arial, sans-serif;
+        cursor: pointer;
+    }
+
+    @keyframes fundoAnimado {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .letras {
+        font-size: 140px;
+        font-weight: bold;
+        color: #fff;
+        text-shadow: 0 0 25px #ff0066;
+        animation: pulsar 2s infinite alternate;
+        pointer-events: none;
+    }
+
+    @keyframes pulsar {
+        0% { transform: scale(1); }
+        100% { transform: scale(1.15); }
+    }
+
+    .coracoes {
+        position: absolute;
+        bottom: -20px;
+        font-size: 40px;
+        color: #ff0066;
+        animation: subir 4s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes subir {
+        0% {
+            transform: translateY(0);
+            opacity: 0.8;
+        }
+        100% {
+            transform: translateY(-120vh);
+            opacity: 0;
+        }
+    }
+
+    /* Coração ao clicar */
+    .click-heart {
+        position: absolute;
+        font-size: 35px;
+        color: #ff003c;
+        animation: estourar 1s ease-out forwards;
+        pointer-events: none;
+        text-shadow: 0 0 12px #ff80a3;
+    }
+
+    @keyframes estourar {
+        0% {
+            opacity: 1;
+            transform: scale(0.6);
+        }
+        100% {
+            opacity: 0;
+            transform: scale(2) translateY(-50px);
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<!-- Música romântica -->
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<div class="letras">C + A ❤️</div>
+
+<script>
+    // Animação de corações subindo no fundo
+    function criarCoracao() {
+        const coracao = document.createElement("div");
+        coracao.className = "coraco
